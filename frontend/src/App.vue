@@ -18,13 +18,13 @@ export default {
   background-color: #eff4f7;
 }
 body {
-  background-color: #eff4f7;
+  margin:0; overflow-x:hidden; background-color: #eff4f7;
   color: #000;
   font-family: 'Titillium Web', sans-serif;
 }
 
 .content-area {
-  padding: 10px;
+  padding: 16px; box-sizing:border-box; max-width:100%;
   background-color: #eff4f7;
 }
 

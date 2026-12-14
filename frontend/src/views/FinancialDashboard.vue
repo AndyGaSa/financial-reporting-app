@@ -19,9 +19,7 @@ export default {
 </script>
 
 <style scoped>
-h1 {
-  text-align: center;
-}
+h1 { text-align:center; font-size:clamp(26px,7vw,40px); overflow-wrap:anywhere; }
 
 .content-area {
   width: 100%;

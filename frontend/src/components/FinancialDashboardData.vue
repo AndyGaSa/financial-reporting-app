@@ -3,21 +3,21 @@
     <LoadingSpinner v-if="loading" />
     <div v-else>
       <div class="row sparkboxes mt-4 mb-4">
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
           <SummaryCard
             :value="totalInvestedAmountFormatted"
             label="Total Invested Amount"
             :icon="['fas', 'dollar-sign']"
           />
         </div>
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
           <SummaryCard
             :value="numberOfInvestments"
             label="Number of Investments"
             :icon="['fas', 'chart-line']"
           />
         </div>
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
           <SummaryCard
             :value="rateOfReturnFormatted"
             label="Rate of Return"
@@ -26,24 +26,24 @@
         </div>
       </div>
       <div class="row mt-5 mb-4">
-        <div class="col-md-6">
+        <div class="col-12 col-lg-6">
           <div class="chart-container">
             <BarChart :options="barChartOptions" :series="barChartData" />
           </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-12 col-lg-6">
           <div class="chart-container">
             <PieChart :options="pieChartOptions" :series="pieChartData" />
           </div>
         </div>
       </div>
       <div class="row mt-4 mb-4">
-        <div class="col-md-6">
+        <div class="col-12 col-lg-6">
           <div class="chart-container">
             <TreemapChart :options="treemapOptions" :series="treemapSeries" />
           </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-12 col-lg-6">
           <div class="chart-container">
             <LineChart :options="lineChartOptions" :series="lineChartData" />
           </div>
@@ -101,7 +101,7 @@ export default {
 
     onMounted(async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/positions');
+        const response = await axios.get('/api/positions');
         const positions = response.data;
 
         totalInvestedAmount.value = calculateTotalInvestedAmount(positions);
@@ -269,30 +269,9 @@ export default {
 </script>
 
 <style scoped>
-.dashboard-data {
-  color: #333;
-  padding: 0 20%;
-}
-
-.row {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-
-.chart-container {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  min-height: 100%;
-  align-content: center;
-  width: 100%;
-  padding: 10px;
-  font-size: 16px;
-}
-
-.chart-container h2 {
-  color: #333;
-}
+.dashboard-data { color:#333; max-width:1200px; margin:0 auto; padding:0 4px; width:100%; box-sizing:border-box; }
+.chart-container { background:#fff; border-radius:10px; box-shadow:0 2px 4px rgba(0,0,0,.1); height:100%; width:100%; max-width:100%; min-width:0; overflow:hidden; padding:12px; box-sizing:border-box; margin-bottom:20px; }
+.chart-container :deep(.apexcharts-canvas), .chart-container :deep(svg) { max-width:100% !important; }
+.row > [class*="col-"] { min-width:0; }
+@media (max-width:767px){ .dashboard-data{padding:0} .chart-container{padding:8px} }
 </style>

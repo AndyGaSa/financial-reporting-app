@@ -48,7 +48,7 @@ export default {
   flex-direction: row;
   margin-bottom: 20px;
   justify-content: space-between;
-  height: 100%;
+  height: calc(100% - 20px); min-width:0; box-sizing:border-box;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -61,13 +61,11 @@ export default {
   height: 24px;
 }
 
-.info {
-  text-align: left;
-}
+.info { text-align:left; min-width:0; overflow-wrap:anywhere; }
 
 .info h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: clamp(20px, 6vw, 24px);
 }
 
 .info p {
