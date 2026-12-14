@@ -7,13 +7,17 @@ let mongoServer;
 beforeAll(async () => {
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
-  await mongoose.connect(uri);
-});
+  // mongodb driver >=7 loads the `os` runtime adapter via dynamic import(),
+  // which Jest's VM rejects without --experimental-vm-modules, leaving the
+  // handshake client metadata empty (server: missing 'driver' sub-document).
+  // Passing the adapter explicitly avoids that dynamic import in tests.
+  await mongoose.connect(uri, { runtimeAdapters: { os: require("os") } });
+}, 60000);
 
 afterAll(async () => {
   await mongoose.disconnect();
-  await mongoServer.stop();
-});
+  await mongoServer?.stop();
+}, 60000);
 
 afterEach(async () => {
   await Position.deleteMany({});
